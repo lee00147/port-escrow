@@ -1,0 +1,22 @@
+skip_local_validator = true
+
+[toolchain]
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+port_escrow = "E2zKwWrPL8ZpYNozrg43ApK3Ev1GkhaqC7oNj4J6rwAo"
+
+[programs.devnet]
+port_escrow = "E2zKwWrPL8ZpYNozrg43ApK3Ev1GkhaqC7oNj4J6rwAo"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "cargo test"
+
+[hooks]

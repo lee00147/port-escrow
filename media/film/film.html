@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>부산항 운임 에스크로 — 피치 필름</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gugi&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=block">
+<style>
+  :root { --ink:#0A0A0A; --blue:#0088FF; --sky:#8ED1FF; --skyl:#D9F0FF; --page:#F4FAFF; --paper:#FFFFFF; --muted:#4B5563; --warn:#FF5C7A; }
+  @property --n { syntax:'<integer>'; initial-value:0; inherits:false; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#000; }
+  #stage { position:relative; width:1920px; height:1080px; overflow:hidden; background:var(--ink); font-family:'IBM Plex Sans KR', sans-serif; }
+  .scene { position:absolute; inset:0; display:none; overflow:hidden; }
+  .abs { position:absolute; }
+  .g { font-family:'Gugi', sans-serif; font-weight:400; }
+  p, h1, h2 { margin:0; }
+  .dark { background:var(--ink); color:var(--page); }
+  .light { background:var(--page); color:var(--ink); }
+  .blue { background:var(--blue); color:var(--ink); }
+  .box { background:var(--paper); border:5px solid var(--ink); border-radius:28px; box-shadow:10px 10px 0 var(--ink); }
+  .sticker { display:inline-block; font-family:'Gugi'; font-size:30px; padding:6px 18px; border:4px solid var(--ink); border-radius:12px; box-shadow:4px 4px 0 var(--ink); background:var(--paper); color:var(--ink); }
+  .coin { width:84px; height:84px; border-radius:50%; background:var(--paper); border:5px solid var(--ink); display:grid; place-items:center; font-family:'Gugi'; font-size:42px; color:var(--blue); box-shadow:4px 4px 0 var(--ink); offset-anchor:center; offset-rotate:0deg; left:0; top:0; }
+  .phone { background:var(--paper); border:6px solid var(--ink); border-radius:42px; box-shadow:10px 10px 0 var(--ink); overflow:hidden; }
+
+  /* ── 공용 키프레임 (모든 애니메이션은 렌더러가 시간으로 직접 이동시킴) ── */
+  @keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+  @keyframes fadeOut { from { opacity:1 } to { opacity:0 } }
+  @keyframes rise { from { opacity:0; transform:translateY(46px) } to { opacity:1; transform:none } }
+  @keyframes riseBig { from { opacity:0; transform:translateY(120px) } to { opacity:1; transform:none } }
+  @keyframes type { from { clip-path:inset(0 100% 0 0) } to { clip-path:inset(0 0 0 0) } }
+  @keyframes pop { 0% { opacity:0; transform:scale(.55) } 70% { opacity:1; transform:scale(1.07) } 100% { opacity:1; transform:scale(1) } }
+  @keyframes slam { 0% { opacity:0; transform:scale(1.7) rotate(var(--r)) } 55% { opacity:1; transform:scale(.97) rotate(var(--r)) } 100% { opacity:1; transform:scale(1) rotate(var(--r)) } }
+  @keyframes stamp { 0% { opacity:0; transform:scale(2.4) rotate(-14deg) } 100% { opacity:1; transform:scale(1) rotate(-8deg) } }
+  @keyframes shake { 0%,100% { transform:translateX(0) } 20% { transform:translateX(-16px) } 40% { transform:translateX(14px) } 60% { transform:translateX(-9px) } 80% { transform:translateX(6px) } }
+  @keyframes along { from { offset-distance:0% } to { offset-distance:100% } }
+  @keyframes dim { to { opacity:.09; filter:blur(4px) } }
+  @keyframes count380 { from { --n:0 } to { --n:380 } }
+  @keyframes flash { 0% { opacity:1 } 100% { opacity:0 } }
+  @keyframes toBlue { to { background:var(--blue) } }
+  @keyframes toPaper { to { background:var(--paper) } }
+  @keyframes toSky { to { background:var(--sky) } }
+  @keyframes lockDown { from { transform:translateY(-34px) } to { transform:translateY(0) } }
+  @keyframes lockUp { from { transform:translateY(0) } to { transform:translateY(-34px) } }
+  @keyframes scan { from { transform:translateY(0) } to { transform:translateY(250px) } }
+  @keyframes fill10 { from { width:0% } to { width:66.6% } }
+  @keyframes draw { from { stroke-dashoffset:400 } to { stroke-dashoffset:0 } }
+  @keyframes bounceBack { 0% { transform:translateX(0) } 40% { transform:translateX(-90px) } 100% { transform:translateX(30px); opacity:0 } }
+  @keyframes strike { from { width:0 } to { width:100% } }
+  @keyframes drive1 { 0% { transform:translateX(-620px) } 100% { transform:translateX(640px) } }
+  @keyframes drive2 { 0% { transform:translateX(640px) } 100% { transform:translateX(2200px) } }
+  @keyframes slideDown { from { opacity:0; transform:translateY(-140px) } to { opacity:1; transform:none } }
+  @keyframes fall { 0% { transform:translateY(0) rotate(0) } 100% { transform:translateY(700px) rotate(160deg); opacity:0 } }
+
+  /* 카운터 */
+  .count { counter-reset:n var(--n); }
+  .count::before { content:counter(n); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ═══ S1 새벽 항구 (0–7.5) ═══ -->
+<section class="scene dark" data-start="0" data-end="7.5">
+  <svg class="abs" style="left:1050px; top:250px; animation:fadeIn 1.2s ease .1s both;" width="760" height="580" viewBox="0 0 760 580" fill="none" aria-hidden="true">
+    <g stroke="#F4FAFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="140" y1="580" x2="190" y2="150"/><line x1="330" y1="580" x2="290" y2="150"/>
+      <line x1="160" y1="360" x2="310" y2="360"/><line x1="40" y1="150" x2="740" y2="150"/><line x1="40" y1="110" x2="380" y2="110"/>
+      <line x1="190" y1="150" x2="240" y2="40"/><line x1="290" y1="150" x2="240" y2="40"/><line x1="240" y1="40" x2="740" y2="150"/>
+      <rect x="560" y="150" width="60" height="34" fill="#0A0A0A"/><line x1="590" y1="184" x2="590" y2="330"/>
+      <rect x="520" y="330" width="140" height="70" fill="#0088FF"/>
+    </g>
+  </svg>
+  <svg class="abs" style="left:1240px; top:690px; animation:fadeIn 1.2s ease .3s both;" width="620" height="140" viewBox="0 0 620 140" aria-hidden="true">
+    <g stroke="#F4FAFF" stroke-width="5">
+      <rect x="10" y="74" width="190" height="62" fill="#8ED1FF"/><rect x="206" y="74" width="190" height="62" fill="#F4FAFF"/><rect x="402" y="74" width="190" height="62" fill="#0088FF"/>
+      <rect x="110" y="8" width="190" height="62" fill="#0088FF"/><rect x="306" y="8" width="190" height="62" fill="#8ED1FF"/>
+    </g>
+  </svg>
+  <div class="abs" style="left:0; top:838px; width:1920px; height:5px; background:var(--page); animation:fadeIn .8s ease 0s both;"></div>
+  <div class="abs" style="left:620px; top:686px; animation:drive1 3.4s cubic-bezier(.2,.7,.25,1) .2s both, drive2 1.6s cubic-bezier(.6,0,.9,.6) 5.7s forwards;">
+    <svg width="280" height="184" viewBox="0 0 140 92" fill="none" aria-hidden="true">
+      <g stroke="#0A0A0A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="4" y="12" width="86" height="56" rx="4" fill="#8ED1FF"/><path d="M90 68V30h24l20 20v18z" fill="#F4FAFF"/><path d="M97 36h14l13 13H97z" fill="#D9F0FF"/>
+        <circle cx="28" cy="72" r="11" fill="#F4FAFF"/><circle cx="112" cy="72" r="11" fill="#F4FAFF"/>
+      </g>
+      <circle cx="28" cy="72" r="3.5" fill="#0A0A0A"/><circle cx="112" cy="72" r="3.5" fill="#0A0A0A"/>
+    </svg>
+  </div>
+  <div class="abs" style="left:140px; top:150px;">
+    <p class="g" style="font-size:96px; line-height:1.25; animation:type 1.1s steps(11) .4s both;">새벽 4시, 부산신항.</p>
+    <p class="g" style="font-size:96px; line-height:1.25; animation:type 1.0s steps(10) 2.3s both;">컨테이너를 내려놓고,</p>
+    <p class="g" style="font-size:96px; line-height:1.25; color:var(--sky); animation:type 1.0s steps(10) 4.2s both;">운임은 두 달 뒤에.</p>
+    <p style="font-size:26px; font-weight:600; color:#9CA3AF; margin-top:26px; animation:fadeIn .6s ease 5.4s both;">"2달 지나야 운송료 정산" · YTN 2024.01.31</p>
+  </div>
+</section>
+
+<!-- ═══ S2 뉴스 (7.5–15) ═══ -->
+<section class="scene dark" data-start="7.5" data-end="15">
+  <div class="abs" style="inset:0; background:var(--warn); animation:flash .5s ease-out 0s both;"></div>
+  <div class="abs" style="left:150px; top:120px; --r:-2deg; animation:slam .45s cubic-bezier(.2,.8,.3,1) 0s both, dim .6s ease 3.6s forwards;">
+    <div class="box" style="padding:30px 40px; width:1320px;"><p style="font-size:46px; font-weight:700; color:var(--ink);">[단독] 운송료 떼인 화물차주 수백 명...쿠팡CLS 하청 업체 '먹튀'</p><p style="font-size:26px; font-weight:700; color:var(--muted); margin-top:10px;">YTN · 2023.12.29</p></div>
+  </div>
+  <div class="abs" style="left:380px; top:400px; --r:1.5deg; animation:slam .45s cubic-bezier(.2,.8,.3,1) 1.25s both, dim .6s ease 3.6s forwards;">
+    <div class="box" style="padding:30px 40px; width:1360px;"><p style="font-size:46px; font-weight:700; color:var(--ink);">[단독] 쿠팡CLS 재하청 업체 4곳, '운송료 먹튀'...'가족·지인 동원'</p><p style="font-size:26px; font-weight:700; color:var(--muted); margin-top:10px;">YTN · 2024.01.25</p></div>
+  </div>
+  <div class="abs" style="left:220px; top:680px; --r:-1deg; animation:slam .45s cubic-bezier(.2,.8,.3,1) 2.5s both, dim .6s ease 3.6s forwards;">
+    <div class="box" style="padding:30px 40px; width:1120px;"><p style="font-size:46px; font-weight:700; color:var(--ink);">"땀 흘려 날라줬더니"…화물차 기사들 "기가 차" 분통</p><p style="font-size:26px; font-weight:700; color:var(--muted); margin-top:10px;">더위드카 · 2026.10.02</p></div>
+  </div>
+  <div class="abs" style="left:0; top:230px; width:1920px; text-align:center; animation:pop .5s ease-out 3.75s both;">
+    <p class="g" style="font-size:270px; line-height:1;"><span class="count" style="animation:count380 1.3s cubic-bezier(.2,.7,.3,1) 3.75s both;"></span><span style="font-size:120px;">여 명</span></p>
+    <p class="g" style="font-size:76px; color:var(--sky); margin-top:24px;">운임 18억 원 넘게 못 받았다</p>
+    <p style="font-size:28px; font-weight:600; color:#9CA3AF; margin-top:26px;">쿠팡CLS 하청업체 한 곳의 피해 · YTN 2024.01.31</p>
+  </div>
+</section>
+
+<!-- ═══ S3 멈춤 (15–20) ═══ -->
+<section class="scene dark" data-start="15" data-end="20">
+  <p class="abs g" style="left:140px; top:110px; font-size:80px; animation:rise .5s ease .0s both;">왜 이런 일이 생길까</p>
+  <div class="abs" style="left:150px; top:470px; width:330px; padding:34px; border:5px solid var(--page); border-radius:26px; animation:rise .4s ease .1s both;"><p class="g" style="font-size:28px; color:#9CA3AF;">원청</p><p style="font-size:50px; font-weight:800;">물류사</p></div>
+  <div class="abs" style="left:795px; top:470px; width:330px; padding:34px; border:5px solid var(--page); border-radius:26px; animation:rise .4s ease .2s both;"><p class="g" style="font-size:28px; color:#9CA3AF;">중간업체</p><p style="font-size:50px; font-weight:800;">주선 · 지입</p></div>
+  <div class="abs" style="left:1440px; top:470px; width:330px; padding:34px; border:5px solid var(--page); border-radius:26px; animation:rise .4s ease .3s both, dim .6s ease 3.3s forwards;"><p class="g" style="font-size:28px; color:#9CA3AF;">기사님</p><p style="font-size:50px; font-weight:800;">0원</p></div>
+  <div class="abs coin" style="offset-path:path('M315 420 C 500 240, 780 240, 960 410'); animation:fadeIn .15s linear .5s both, along 1.0s cubic-bezier(.5,0,.4,1) .5s both;">$</div>
+  <div class="abs" style="left:0; top:0; animation:fadeIn .01s linear 1.6s both;">
+    <div class="coin abs" style="offset-path:path('M960 410 C 1080 320, 1180 320, 1250 370'); animation:along .55s ease-out 1.6s both, fall 1.0s cubic-bezier(.5,0,1,.6) 2.55s forwards;"><span>$</span></div>
+  </div>
+  <p class="abs sticker" style="left:1170px; top:250px; background:var(--warn); font-size:46px; animation:stamp .25s cubic-bezier(.2,.8,.3,1) 2.2s both;">멈춤</p>
+  <p class="abs g" style="left:140px; top:830px; font-size:68px; color:var(--sky); animation:rise .5s ease 2.8s both;">돈이 중간업체를 거쳐 가기 때문입니다.</p>
+</section>
+
+<!-- ═══ S4 전환 (20–25) ═══ -->
+<section class="scene blue" data-start="20" data-end="25">
+  <div class="abs" style="inset:0; background:var(--paper); animation:flash .35s ease-out 0s both;"></div>
+  <div class="abs" style="left:140px; top:380px; animation:fadeOut .25s ease 1.85s forwards;">
+    <p class="g" style="font-size:150px; line-height:1.1; animation:riseBig .45s cubic-bezier(.2,.8,.3,1) .1s both;">그럼,</p>
+    <p class="g" style="font-size:150px; line-height:1.1; animation:riseBig .45s cubic-bezier(.2,.8,.3,1) .55s both;">중간을 없애자.</p>
+  </div>
+  <div class="abs" style="left:140px; top:300px;">
+    <p class="sticker" style="animation:pop .35s ease-out 2.15s both;">해커톤 프로젝트</p>
+    <p class="g" style="font-size:156px; line-height:1.08; margin-top:36px; animation:riseBig .5s cubic-bezier(.2,.8,.3,1) 2.2s both;">부산항<br>운임 에스크로</p>
+    <p class="g" style="font-size:58px; margin-top:40px; animation:rise .5s ease 3.0s both;">운임은 금고에, 정산은 도착 QR로</p>
+  </div>
+</section>
+
+<!-- ═══ S5 작동 원리 (25–47.5) ═══ -->
+<section class="scene light" data-start="25" data-end="47.5">
+  <!-- 단계 자막 -->
+  <div class="abs" style="left:140px; top:84px; animation:fadeIn .3s ease 0s both, fadeOut .25s ease 4.75s forwards;">
+    <p class="sticker" style="background:var(--sky);">작동 원리 1 / 4</p>
+    <p class="g" style="font-size:64px; margin-top:22px;">원청이 운임을 금고에 넣어요</p>
+    <p style="font-size:34px; font-weight:600; color:var(--muted); margin-top:10px;">금고 열쇠는 블록체인 프로그램만 갖고 있어요</p>
+  </div>
+  <div class="abs" style="left:140px; top:84px; animation:fadeIn .3s ease 5s both, fadeOut .25s ease 9.75s forwards;">
+    <p class="sticker" style="background:var(--sky);">작동 원리 2 / 4</p>
+    <p class="g" style="font-size:64px; margin-top:22px;">도착 QR이 만들어져요</p>
+    <p style="font-size:34px; font-weight:600; color:var(--muted); margin-top:10px;">QR 원본은 원청 폰에만, 금고엔 QR의 '지문'만 남아요</p>
+  </div>
+  <div class="abs" style="left:140px; top:84px; animation:fadeIn .3s ease 10s both, fadeOut .25s ease 14.75s forwards;">
+    <p class="sticker" style="background:var(--sky);">작동 원리 3 / 4</p>
+    <p class="g" style="font-size:64px; margin-top:22px;">중간업체는 기사님과 수수료만 정해요</p>
+    <p style="font-size:34px; font-weight:600; color:var(--muted); margin-top:10px;">수수료는 최대 10%. 금고는 열 수 없어요</p>
+  </div>
+  <div class="abs" style="left:140px; top:84px; animation:fadeIn .3s ease 15s both;">
+    <p class="sticker" style="background:var(--blue);">작동 원리 4 / 4</p>
+    <p class="g" style="font-size:64px; margin-top:22px;">도착해서 QR을 찍으면</p>
+    <p style="font-size:34px; font-weight:600; color:var(--muted); margin-top:10px;">지문이 맞는지 확인하고, 한 번에 나눠서 바로 보내요</p>
+  </div>
+
+  <!-- 원청 폰 -->
+  <div class="abs phone" style="left:150px; top:340px; width:280px; height:520px; animation:rise .4s ease .1s both;">
+    <div class="abs" style="inset:0; padding:40px 28px; animation:fadeOut .2s ease 5.2s forwards;">
+      <p class="g" style="font-size:26px; color:var(--muted);">새 일감</p>
+      <p class="g" style="font-size:64px; margin-top:120px;">500</p>
+      <p style="font-size:24px; font-weight:700;">USDC 예치</p>
+      <div style="margin-top:110px; height:56px; border:4px solid var(--ink); border-radius:14px; background:var(--blue); display:grid; place-items:center; font-family:'Gugi'; font-size:24px;">금고에 넣기</div>
+    </div>
+    <div class="abs" style="inset:0; padding:40px 28px; animation:fadeIn .25s ease 5.3s both;">
+      <p class="g" style="font-size:26px; color:var(--muted);">도착 QR</p>
+      <div class="qr" style="margin-top:60px; width:212px; height:212px;"></div>
+      <p style="font-size:22px; font-weight:700; margin-top:28px; color:var(--muted);">원본은 이 폰에만</p>
+    </div>
+  </div>
+  <p class="abs g" style="left:150px; top:890px; width:280px; text-align:center; font-size:36px; animation:fadeIn .3s ease .2s both;">원청</p>
+
+  <!-- 금고 -->
+  <div class="abs box" style="left:790px; top:400px; width:340px; height:320px; display:grid; place-items:center; animation:pop .45s ease-out .25s both, toBlue .2s linear 2.35s both, toPaper .3s linear 17.4s forwards;">
+    <svg width="150" height="150" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#0A0A0A" stroke-width="7"/><circle cx="50" cy="50" r="9" fill="#0A0A0A"/><g stroke="#0A0A0A" stroke-width="7" stroke-linecap="round"><line x1="50" y1="10" x2="50" y2="26"/><line x1="50" y1="74" x2="50" y2="90"/><line x1="10" y1="50" x2="26" y2="50"/><line x1="74" y1="50" x2="90" y2="50"/></g></svg>
+  </div>
+  <svg class="abs" style="left:905px; top:286px; animation:pop .4s ease-out .35s both;" width="110" height="120" viewBox="0 0 110 120" aria-hidden="true">
+    <g style="animation:lockDown .18s ease-in 2.3s both, lockUp .25s ease-out 17.3s forwards;"><path d="M28 58 V36 a27 27 0 0 1 54 0 V58" fill="none" stroke="#0A0A0A" stroke-width="10"/></g>
+    <rect x="12" y="56" width="86" height="60" rx="12" fill="#F4FAFF" stroke="#0A0A0A" stroke-width="6"/><circle cx="55" cy="84" r="8" fill="#0A0A0A"/>
+  </svg>
+  <p class="abs g" style="left:790px; top:750px; width:340px; text-align:center; font-size:36px; animation:fadeIn .3s ease .3s both;">금고</p>
+  <p class="abs sticker" style="left:860px; top:810px; background:var(--blue); animation:pop .3s ease-out 2.5s both, fadeOut .3s ease 17.4s forwards;">500 잠김</p>
+  <!-- 지문 칩 (금고에 붙음) -->
+  <div class="abs" style="left:885px; top:620px; padding:8px 14px; border:4px solid var(--ink); border-radius:12px; background:var(--paper); display:flex; align-items:center; gap:10px; animation:fadeIn .1s linear 7.6s both, toSky .2s linear 17.0s forwards;">
+    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round"><path d="M8 30 C 6 16, 14 6, 22 6 C 31 6, 35 15, 33 24"/><path d="M13 33 C 11 20, 16 12, 22 12 C 28 12, 30 19, 28 28"/><path d="M19 34 C 17 25, 19 18, 22 18 C 25 18, 25 24, 24 31"/></g></svg>
+    <p class="g" style="font-size:24px;">지문</p>
+    <p class="g" style="font-size:24px; color:var(--blue); animation:fadeIn .2s ease 17.0s both;">✓ 일치</p>
+  </div>
+  <div class="abs" style="left:0; top:0; animation:fadeIn .1s linear 6.5s both, fadeOut .1s linear 7.6s forwards;">
+    <div class="abs" style="left:0; top:0; offset-path:path('M290 600 C 520 820, 760 820, 960 640'); offset-anchor:center; animation:along 1.1s cubic-bezier(.5,0,.4,1) 6.5s both; padding:8px 14px; border:4px solid var(--ink); border-radius:12px; background:var(--paper);">
+      <p class="g" style="font-size:24px;">지문</p>
+    </div>
+  </div>
+  <!-- 예치 코인 -->
+  <div class="abs coin" style="offset-path:path('M290 600 C 480 330, 780 330, 960 560'); animation:fadeIn .15s linear 1.0s both, along 1.2s cubic-bezier(.5,0,.4,1) 1.0s both, fadeOut .15s linear 2.2s forwards;">$</div>
+
+  <!-- 중간업체 -->
+  <div class="abs box" style="left:1450px; top:300px; width:340px; padding:26px 30px; animation:rise .4s ease .2s both, toSky .2s linear 10.2s both;">
+    <p class="g" style="font-size:26px; color:var(--muted);">중간업체</p>
+    <p class="g abs" style="left:30px; top:74px; font-size:30px; color:var(--muted); animation:fadeOut .2s ease 10.5s forwards;">배정 대기 중</p>
+    <p class="g" style="font-size:34px; margin-top:8px; animation:fadeIn .25s ease 10.8s both;">기사: 김기사</p>
+    <div style="position:relative; margin-top:18px; height:26px; border:4px solid var(--ink); border-radius:8px; background:var(--paper); animation:fadeIn .2s ease 11.2s both;">
+      <div style="height:100%; background:var(--blue); animation:fill10 .8s ease 11.4s both;"></div>
+      <div class="abs" style="left:100%; top:-12px; width:5px; height:42px; background:var(--warn);"></div>
+    </div>
+    <p style="font-size:22px; font-weight:800; margin-top:8px; animation:fadeIn .2s ease 11.2s both;">수수료 10% · 한도 10%</p>
+    <p class="g abs" style="right:24px; top:22px; font-size:44px; color:var(--blue); animation:pop .3s ease-out 18.9s both;">+50</p>
+  </div>
+  <!-- 중간업체가 금고에 손대기 → 튕김 -->
+  <svg class="abs" style="left:1130px; top:400px; animation:fadeIn .05s linear 12.8s both, bounceBack .6s ease-out 13.3s forwards;" width="330" height="120" viewBox="0 0 330 120" aria-hidden="true">
+    <line x1="320" y1="20" x2="40" y2="100" stroke="#0A0A0A" stroke-width="8" stroke-dasharray="400" style="animation:draw .45s ease-in 12.8s both;"/>
+    <path d="M30 103 L62 76 L66 112 Z" fill="#0A0A0A" style="animation:fadeIn .05s linear 13.2s both;"/>
+  </svg>
+  <p class="abs sticker" style="left:1010px; top:470px; background:var(--warn); font-size:38px; animation:stamp .22s cubic-bezier(.2,.8,.3,1) 13.4s both, fadeOut .3s ease 14.7s forwards;">✕ 출금 불가</p>
+
+  <!-- 기사 폰 -->
+  <div class="abs phone" style="left:1500px; top:580px; width:240px; height:400px; animation:pop .4s ease-out 15.2s both;">
+    <div class="abs" style="left:26px; top:34px;"><p class="g" style="font-size:26px; color:var(--muted);">기사님</p></div>
+    <div class="abs" style="left:34px; top:90px; width:172px; height:172px; border:5px dashed var(--ink); border-radius:16px; animation:fadeOut .2s ease 18.6s forwards;">
+      <div class="qr" style="margin:12px; width:138px; height:138px;"></div>
+      <div class="abs" style="left:4px; top:4px; width:154px; height:6px; background:var(--blue); animation:scan .5s linear 15.8s both, fadeOut .1s linear 16.6s forwards;"></div>
+    </div>
+    <p class="abs g" style="left:26px; top:300px; font-size:30px; color:var(--blue); animation:fadeIn .2s ease 16.8s both, fadeOut .2s ease 18.6s forwards;">✓ 확인</p>
+    <p class="abs g" style="left:24px; top:130px; font-size:72px; color:var(--blue); animation:pop .35s ease-out 18.9s both;">+450</p>
+    <p class="abs" style="left:26px; top:230px; font-size:24px; font-weight:800; animation:fadeIn .3s ease 19.1s both;">USDC 입금</p>
+  </div>
+  <!-- 분할 지급 코인 -->
+  <div class="abs coin" style="width:110px; height:110px; font-size:40px; offset-path:path('M960 560 C 1200 600, 1400 820, 1620 780'); animation:fadeIn .1s linear 17.8s both, along 1.0s cubic-bezier(.4,0,.3,1) 17.8s both, fadeOut .15s linear 18.8s forwards;">450</div>
+  <div class="abs coin" style="width:72px; height:72px; font-size:26px; offset-path:path('M960 560 C 1180 420, 1420 360, 1620 400'); animation:fadeIn .1s linear 17.8s both, along 1.0s cubic-bezier(.4,0,.3,1) 17.8s both, fadeOut .15s linear 18.8s forwards;">50</div>
+  <p class="abs sticker" style="left:760px; top:940px; background:var(--blue); font-size:34px; animation:pop .35s ease-out 19.4s both;">한 번의 거래로 동시에</p>
+</section>
+
+<!-- ═══ S6 안 되는 것 (47.5–52.5) ═══ -->
+<section class="scene light" data-start="47.5" data-end="52.5">
+  <p class="abs g" style="left:140px; top:110px; font-size:96px; animation:rise .4s ease 0s both;">이런 건 안 됩니다</p>
+  <div class="abs" style="left:140px; top:300px; display:flex; flex-direction:column; gap:30px;">
+    <div style="position:relative; align-self:flex-start; animation:rise .3s ease .3s both;"><p class="g" style="font-size:66px;">중간업체가 금고에서 돈 꺼내기</p><div class="abs" style="left:0; top:44%; height:10px; background:var(--warn); animation:strike .2s ease-out .6s both;"></div></div>
+    <div style="position:relative; align-self:flex-start; animation:rise .3s ease .925s both;"><p class="g" style="font-size:66px;">수수료 10% 넘게 떼기</p><div class="abs" style="left:0; top:44%; height:10px; background:var(--warn); animation:strike .2s ease-out 1.225s both;"></div></div>
+    <div style="position:relative; align-self:flex-start; animation:rise .3s ease 1.55s both;"><p class="g" style="font-size:66px;">QR 없이 운임 받아가기</p><div class="abs" style="left:0; top:44%; height:10px; background:var(--warn); animation:strike .2s ease-out 1.85s both;"></div></div>
+    <div style="position:relative; align-self:flex-start; animation:rise .3s ease 2.175s both;"><p class="g" style="font-size:66px;">같은 운임 두 번 받기</p><div class="abs" style="left:0; top:44%; height:10px; background:var(--warn); animation:strike .2s ease-out 2.475s both;"></div></div>
+  </div>
+  <p class="abs sticker" style="left:1380px; top:420px; background:var(--warn); font-size:120px; padding:10px 40px; animation:stamp .25s cubic-bezier(.2,.8,.3,1) 2.8s both;">✕</p>
+  <p class="abs" style="left:140px; top:900px; font-size:38px; font-weight:700; color:var(--muted); animation:fadeIn .4s ease 3.2s both;">이 규칙은 블록체인 위 프로그램이 지키고, 모든 기록은 공개돼요.</p>
+</section>
+
+<!-- ═══ S7 LIVE (52.5–70) — 폰 화면 안에는 실제 녹화본이 합성됨 ═══ -->
+<section class="scene light" data-start="52.5" data-end="70">
+  <div class="abs" style="left:222px; top:40px; width:482px; height:1000px; border:6px solid var(--ink); border-radius:46px; background:var(--ink); box-shadow:14px 14px 0 var(--blue); animation:rise .4s ease 0s both;">
+    <img src="../shots/landing.png" style="position:absolute; left:12px; top:12px; width:446px; height:964px; object-fit:cover; object-position:top;" alt="">
+  </div>
+  <div class="abs" style="left:820px; top:100px; width:980px;">
+    <p class="sticker" style="background:var(--warn); animation:pop .3s ease-out .2s both;">LIVE · Solana Devnet</p>
+    <p class="g" style="font-size:100px; line-height:1.15; margin-top:30px; animation:rise .45s ease .35s both;">진짜로<br>돌아갑니다</p>
+  </div>
+  <div class="abs" style="left:820px; top:520px; width:980px; display:flex; flex-direction:column; gap:22px;">
+    <div class="box" style="padding:22px 30px; display:flex; align-items:center; gap:22px; animation:rise .3s ease 1.0s both, toBlue .2s linear 2.0s both, toPaper .2s linear 6.5s forwards;">
+      <p class="g" style="font-size:40px; width:200px;">원청</p><p style="font-size:34px; font-weight:800; flex:1;">500 USDC 금고에 넣기</p>
+      <p class="sticker" style="font-size:22px; font-family:ui-monospace,Menlo,monospace; animation:pop .3s ease-out 6.3s both;" data-sig="1">✓</p>
+    </div>
+    <div class="box" style="padding:22px 30px; display:flex; align-items:center; gap:22px; animation:rise .3s ease 1.15s both, toBlue .2s linear 6.5s both, toPaper .2s linear 11.25s forwards;">
+      <p class="g" style="font-size:40px; width:200px;">중간업체</p><p style="font-size:34px; font-weight:800; flex:1;">김기사 배정 · 수수료 10%</p>
+      <p class="sticker" style="font-size:22px; font-family:ui-monospace,Menlo,monospace; animation:pop .3s ease-out 11.0s both;" data-sig="2">✓</p>
+    </div>
+    <div class="box" style="padding:22px 30px; display:flex; align-items:center; gap:22px; animation:rise .3s ease 1.3s both, toBlue .2s linear 11.25s both;">
+      <p class="g" style="font-size:40px; width:200px;">기사님</p><p style="font-size:34px; font-weight:800; flex:1;">QR 찍고 450 USDC 받기</p>
+      <p class="sticker" style="font-size:22px; font-family:ui-monospace,Menlo,monospace; animation:pop .3s ease-out 16.3s both;" data-sig="3">✓</p>
+    </div>
+  </div>
+  <p class="abs" style="left:820px; top:980px; font-size:26px; font-weight:700; color:var(--muted); animation:fadeIn .4s ease 1.6s both;">실제 녹화 화면 · 모든 버튼이 블록체인 거래</p>
+</section>
+
+<!-- ═══ S8 엔딩 (70–80) ═══ -->
+<section class="scene dark" data-start="70" data-end="80">
+  <div class="abs phone" style="left:300px; top:90px; width:440px; height:900px; background:#111827; border-color:var(--page); box-shadow:12px 12px 0 var(--blue); animation:fadeIn .4s ease 0s both, fadeOut .4s ease 5.0s forwards;">
+    <p class="abs g" style="left:0; top:90px; width:100%; text-align:center; font-size:120px; color:var(--page);">6:40</p>
+    <p class="abs" style="left:0; top:250px; width:100%; text-align:center; font-size:28px; font-weight:600; color:#9CA3AF;">오전 · 웅동 배후단지</p>
+    <div class="abs" style="left:22px; top:330px; width:384px; padding:22px; background:var(--page); border:4px solid var(--ink); border-radius:24px; animation:slideDown .45s cubic-bezier(.2,.8,.3,1) .6s both;">
+      <div style="display:flex; align-items:center; gap:12px;"><div style="width:36px; height:36px; border-radius:10px; background:var(--blue); border:3px solid var(--ink);"></div><p style="font-size:22px; font-weight:700; color:var(--muted);">부산항 운임 에스크로 · 방금</p></div>
+      <p class="g" style="font-size:44px; color:var(--ink); margin-top:14px;">입금 450 USDC</p>
+      <p style="font-size:22px; font-weight:700; color:var(--muted); margin-top:6px;">부산신항 3부두 → 웅동 배후단지</p>
+    </div>
+  </div>
+  <div class="abs" style="left:880px; top:360px; animation:fadeOut .4s ease 5.0s forwards;">
+    <p class="g" style="font-size:120px; line-height:1.2; animation:rise .5s ease 2.2s both;">도착하는 순간,</p>
+    <p class="g" style="font-size:180px; line-height:1.1; color:var(--sky); animation:riseBig .5s cubic-bezier(.2,.8,.3,1) 2.9s both;">입금.</p>
+  </div>
+  <div class="abs" style="left:0; top:0; width:1920px; height:1080px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+    <p class="g" style="font-size:150px; line-height:1.1; animation:riseBig .6s cubic-bezier(.2,.8,.3,1) 5.4s both;">부산항 운임 에스크로</p>
+    <p class="g" style="font-size:56px; color:var(--sky); margin-top:36px; animation:rise .5s ease 6.0s both;">운임은 금고에, 정산은 도착 QR로</p>
+    <p style="font-size:30px; font-weight:700; color:#9CA3AF; margin-top:56px; animation:fadeIn .5s ease 6.6s both;">Built on Solana · Live on Devnet</p>
+  </div>
+  <div class="abs" style="inset:0; background:#000; animation:fadeIn 1.2s ease 8.8s both;"></div>
+</section>
+
+</div>
+<script>
+  // 장식용 QR 무늬 (결정적 패턴)
+  function qrSvg() {
+    const n = 25, cells = [];
+    let seed = 1337;
+    const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+    const finder = (x, y) => (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      let on;
+      if (finder(x, y)) {
+        const fx = x >= n - 7 ? x - (n - 7) : x, fy = y >= n - 7 ? y - (n - 7) : y;
+        on = fx === 0 || fx === 6 || fy === 0 || fy === 6 || (fx >= 2 && fx <= 4 && fy >= 2 && fy <= 4);
+      } else on = rnd() > 0.52;
+      if (on) cells.push(`<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`);
+    }
+    return `<svg viewBox="0 0 ${n} ${n}" width="100%" height="100%" fill="#0A0A0A" shape-rendering="crispEdges">${cells.join('')}</svg>`;
+  }
+  document.querySelectorAll('.qr').forEach((el) => (el.innerHTML = qrSvg()));
+
+  const scenes = [...document.querySelectorAll('.scene')].map((el) => ({ el, start: +el.dataset.start, end: +el.dataset.end }));
+  window.FILM = { duration: Math.max(...scenes.map((s) => s.end)) };
+  // 렌더러가 프레임마다 호출: 해당 시각의 장면만 보이고, 모든 애니메이션을 그 시각으로 이동
+  window.seek = (t) => {
+    for (const s of scenes) {
+      const on = t >= s.start && t < s.end;
+      s.el.style.display = on ? 'block' : 'none';
+      if (!on) continue;
+      const local = (t - s.start) * 1000;
+      for (const a of s.el.getAnimations({ subtree: true })) { a.pause(); a.currentTime = local; }
+    }
+  };
+  window.setSigs = (sigs) => {
+    document.querySelectorAll('[data-sig]').forEach((el) => {
+      const s = sigs[+el.dataset.sig];
+      if (s) el.textContent = '✓ ' + s.slice(0, 6) + '…' + s.slice(-4);
+    });
+  };
+  window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+/* 스타일은 MUI 테마(lib/theme.ts)에서 관리. 여기에는 전역 최소 규칙만 둔다. */
+html,
+body {
+  min-height: 100%;
+}

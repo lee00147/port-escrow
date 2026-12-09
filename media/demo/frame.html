@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gugi&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=block">
+<style>
+  :root { --ink:#0A0A0A; --blue:#0088FF; --sky:#8ED1FF; --skyl:#D9F0FF; --page:#F4FAFF; --paper:#FFFFFF; --muted:#4B5563; }
+  * { box-sizing:border-box; }
+  body { margin:0; }
+  #stage { position:relative; width:1920px; height:1080px; overflow:hidden; background:var(--page); color:var(--ink); font-family:'IBM Plex Sans KR', sans-serif; }
+  .g { font-family:'Gugi', sans-serif; }
+  .sticker { display:inline-block; font-family:'Gugi'; font-size:30px; padding:6px 18px; border:4px solid var(--ink); border-radius:12px; box-shadow:4px 4px 0 var(--ink); background:var(--paper); }
+  /* 휴대폰 틀: 영상은 (240,58) 446×964 에 합성 */
+  #phone { position:absolute; left:222px; top:40px; width:482px; height:1000px; border:6px solid var(--ink); border-radius:46px; background:var(--ink); box-shadow:14px 14px 0 var(--blue); }
+  #panel { position:absolute; left:820px; top:96px; width:980px; }
+  #step { transform:rotate(-3deg); }
+  #role { margin-left:18px; background:var(--sky); }
+  #title { font-family:'Gugi'; font-size:96px; line-height:1.18; margin:44px 0 0; word-break:keep-all; }
+  #cap { font-size:44px; font-weight:600; line-height:1.55; color:#1F2937; margin:34px 0 0; word-break:keep-all; }
+  #steps { position:absolute; left:820px; bottom:132px; display:flex; gap:14px; }
+  .st { font-family:'Gugi'; font-size:26px; padding:10px 18px; border:4px solid var(--ink); border-radius:12px; background:var(--paper); opacity:.45; }
+  .st.on { background:var(--blue); opacity:1; box-shadow:4px 4px 0 var(--ink); }
+  .st.done { opacity:1; }
+  #foot { position:absolute; left:820px; bottom:62px; margin:0; font-size:24px; font-weight:700; color:var(--muted); }
+  /* 표지/마무리 카드 */
+  #card { position:absolute; inset:0; background:var(--blue); padding:130px 150px; display:none; }
+  #card.on { display:block; }
+  #card h1 { font-family:'Gugi'; font-weight:400; font-size:104px; line-height:1.15; margin:40px 0 0; }
+  #card p.sub { font-size:44px; font-weight:700; margin:36px 0 0; }
+  #txs { margin-top:44px; display:flex; flex-direction:column; gap:16px; }
+  .tx { display:flex; gap:22px; align-items:center; font-size:30px; font-weight:700; }
+  .tx b { font-family:'Gugi'; font-weight:400; min-width:200px; }
+  .tx code { font-family:ui-monospace, Menlo, monospace; font-size:28px; background:var(--paper); border:3px solid var(--ink); border-radius:10px; padding:6px 14px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="phone"></div>
+  <div id="panel">
+    <span class="sticker" id="step">STEP 1 / 5</span><span class="sticker" id="role">원청</span>
+    <h1 id="title"></h1>
+    <p id="cap"></p>
+  </div>
+  <div id="steps"></div>
+  <p id="foot">실제 블록체인 거래 · Solana 테스트 네트워크</p>
+  <div id="card"></div>
+</div>
+<script>
+  const STEPS = ["가입", "맡기기", "배정", "입금", "끝"];
+  window.scene = ({ step, role, title, cap }) => {
+    document.getElementById('card').classList.remove('on');
+    document.getElementById('step').textContent = `STEP ${step} / 5`;
+    document.getElementById('role').textContent = role;
+    document.getElementById('title').textContent = title;
+    document.getElementById('cap').textContent = cap;
+    document.getElementById('steps').innerHTML = STEPS.map((s, i) => `<span class="st ${i + 1 === step ? 'on' : i + 1 < step ? 'done' : ''}">${i + 1}. ${s}</span>`).join('');
+  };
+  window.card = (html) => {
+    const c = document.getElementById('card');
+    c.innerHTML = html;
+    c.classList.add('on');
+  };
+</script>
+</body>
+</html>

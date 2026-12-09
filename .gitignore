@@ -1,0 +1,21 @@
+.anchor
+.DS_Store
+target
+**/*.rs.bk
+node_modules
+test-ledger
+.yarn
+.surfpool
+
+# 미디어 작업 중간 산출물 (프레임·녹화 원본, 수백 MB)
+media/work/
+# Devnet 데모 지갑 개인키 — 절대 공개 금지
+media/demo-wallets.json
+# 키페어·환경변수
+*-keypair.json
+id.json
+.env*
+.DS_Store
+
+# 로컬 도구 설정 (절대 경로 포함)
+.claude/

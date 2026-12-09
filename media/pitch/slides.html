@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>부산항 운임 에스크로</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gugi&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=block">
+<style>
+  :root { --ink:#0A0A0A; --blue:#0088FF; --sky:#8ED1FF; --skyl:#D9F0FF; --page:#F4FAFF; --paper:#FFFFFF; --muted:#4B5563; --warn:#FF5C7A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#111; }
+  #stage { position:relative; width:1920px; height:1080px; overflow:hidden; }
+  .slide { position:absolute; inset:0; display:none; background:var(--page); color:var(--ink); font-family:'IBM Plex Sans KR', sans-serif; padding:100px 128px 220px; }
+  .slide.on { display:flex; flex-direction:column; }
+  .body { flex:1; display:flex; flex-direction:column; justify-content:center; }
+  h1, h2, h3, p { margin:0; }
+  .g { font-family:'Gugi', sans-serif; font-weight:400; }
+  .box { background:var(--paper); border:5px solid var(--ink); border-radius:28px; box-shadow:10px 10px 0 var(--ink); }
+  .tag { display:inline-block; align-self:flex-start; font-family:'Gugi'; font-size:30px; padding:6px 18px; border:4px solid var(--ink); border-radius:12px; box-shadow:4px 4px 0 var(--ink); background:var(--paper); transform:rotate(-3deg); }
+  .title { font-family:'Gugi'; font-size:84px; line-height:1.2; margin-top:30px; word-break:keep-all; }
+  .src { font-size:26px; font-weight:600; color:var(--muted); word-break:keep-all; }
+  #cap { position:absolute; left:50%; bottom:48px; transform:translateX(-50%); max-width:1480px; width:max-content; background:var(--ink); color:#F4FAFF; font-size:42px; font-weight:600; line-height:1.45; padding:18px 42px; border-radius:20px; text-align:center; word-break:keep-all; text-wrap:balance; }
+  #cap:empty { display:none; }
+  /* PDF 장표 모드: 자막 숨김, 장표용 한 줄 설명 표시 */
+  .dk { display:none; }
+  body.deck #cap { display:none; }
+  body.deck .dk { display:block; }
+  body.deck .slide { padding-bottom:120px; }
+  .dk { font-size:34px; font-weight:600; color:var(--muted); margin-top:40px; word-break:keep-all; }
+  /* PDF 인쇄: 장표를 한 장씩 이어 붙임 */
+  @page { size:1920px 1080px; margin:0; }
+  body.print { background:var(--page); }
+  body.print #stage { height:auto; overflow:visible; }
+  body.print .slide { position:relative; display:flex !important; flex-direction:column; width:1920px; height:1080px; break-after:page; overflow:hidden; }
+  body.print .slide.skip { display:none !important; }
+  /* 뉴스 카드 */
+  .news { background:var(--paper); border:4px solid var(--ink); border-radius:18px; box-shadow:8px 8px 0 var(--ink); padding:28px 36px; width:1400px; }
+  .news .h { font-size:42px; font-weight:700; line-height:1.35; word-break:keep-all; }
+  .news .m { font-size:26px; font-weight:700; color:var(--muted); margin-top:12px; }
+  .ico { width:120px; height:120px; border:5px solid var(--ink); border-radius:30px; display:grid; place-items:center; background:var(--sky); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="slide" id="news" style="padding-top:90px;">
+  <span class="tag" style="background:var(--warn);">부산 컨테이너 운송 뉴스</span>
+  <div class="body" style="gap:34px; align-items:flex-start;">
+    <div class="news" style="transform:rotate(-1.2deg);">
+      <p class="h">부산·전북서 컨테이너 안전운임 위반···"엄중 처벌해야"</p>
+      <p class="m">참여와혁신 · 2026.09.07</p>
+    </div>
+    <div class="news" style="margin-left:120px; transform:rotate(0.8deg);">
+      <p class="h">화물연대본부, 악질업체 엄정처분 촉구 전북도청 및 부산시청 규탄</p>
+      <p class="m">로이슈 · 2026.09.07</p>
+    </div>
+    <div class="news" style="margin-left:40px; transform:rotate(-0.6deg);">
+      <p class="h">'주 7일' 쪽잠 자며 일해도 생활고 겪고, 4단계 배차 착취까지 부활</p>
+      <p class="m">한국일보 · 2025.02.12 · 부산북항 컨테이너 기사 사례</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="scale">
+  <span class="tag" style="background:var(--warn);">부산에서는</span>
+  <div class="body">
+    <div class="box" style="padding:56px 64px; display:flex; align-items:center; gap:64px;">
+      <div style="flex:1;">
+        <p style="font-size:36px; font-weight:700; color:var(--muted);">운임 규칙 위반 신고</p>
+        <p class="g" style="font-size:170px; line-height:1.05; margin-top:10px;">1,200<span style="font-size:80px;">건+</span></p>
+      </div>
+      <svg width="160" height="80" viewBox="0 0 160 80" aria-hidden="true" style="flex-shrink:0;"><line x1="10" y1="40" x2="120" y2="40" stroke="#0A0A0A" stroke-width="10"/><path d="M112 14 L152 40 L112 66 Z" fill="#0A0A0A"/></svg>
+      <div style="flex:1;">
+        <p style="font-size:36px; font-weight:700; color:var(--muted);">과태료 처분</p>
+        <p class="g" style="font-size:170px; line-height:1.05; margin-top:10px; color:var(--warn);">0<span style="font-size:80px;">건</span></p>
+      </div>
+    </div>
+    <p class="src" style="margin-top:24px;">안전운임제 재시행 후 약 6개월 · 부산 컨테이너 업체 30여 곳 위반 · 화물연대 주장 · 로이슈 2026.09.07</p>
+    <p class="dk">규칙은 있지만 기사가 직접 신고해야 움직이고, 신고해도 바뀌지 않았습니다.</p>
+  </div>
+</section>
+
+<section class="slide" id="why">
+  <span class="tag">왜 생길까?</span>
+  <h2 class="title">중간이 몇 겹인지, 얼마를 뗐는지 모릅니다</h2>
+  <div class="body">
+    <div style="display:flex; align-items:center; width:100%;">
+      <div class="box" style="flex:1; min-width:0; padding:34px 30px;"><p class="g" style="font-size:28px; color:var(--muted);">원청</p><p style="font-size:46px; font-weight:800; margin-top:8px;">화주</p></div>
+      <div style="width:150px; flex-shrink:0; display:flex; flex-direction:column; align-items:center; gap:8px;">
+        <span class="tag" style="background:var(--warn); transform:rotate(-5deg); font-size:30px; align-self:center;">−?%</span>
+        <svg width="110" height="40" viewBox="0 0 110 40"><line x1="6" y1="20" x2="86" y2="20" stroke="#0A0A0A" stroke-width="7"/><path d="M82 6 L106 20 L82 34 Z" fill="#0A0A0A"/></svg>
+      </div>
+      <div class="box" style="flex:1; min-width:0; padding:34px 30px; background:var(--skyl);"><p class="g" style="font-size:28px; color:var(--muted);">중간업체</p><p style="font-size:46px; font-weight:800; margin-top:8px;">운송사 A</p></div>
+      <div style="width:150px; flex-shrink:0; display:flex; flex-direction:column; align-items:center; gap:8px;">
+        <span class="tag" style="background:var(--warn); transform:rotate(-5deg); font-size:30px; align-self:center;">−?%</span>
+        <svg width="110" height="40" viewBox="0 0 110 40"><line x1="6" y1="20" x2="86" y2="20" stroke="#0A0A0A" stroke-width="7"/><path d="M82 6 L106 20 L82 34 Z" fill="#0A0A0A"/></svg>
+      </div>
+      <div class="box" style="flex:1; min-width:0; padding:34px 30px; background:var(--skyl);"><p class="g" style="font-size:28px; color:var(--muted);">중간업체</p><p style="font-size:46px; font-weight:800; margin-top:8px;">운송사 B</p></div>
+      <div style="width:150px; flex-shrink:0; display:flex; flex-direction:column; align-items:center; gap:8px;">
+        <span class="tag" style="background:var(--warn); transform:rotate(-5deg); font-size:30px; align-self:center;">−?%</span>
+        <svg width="110" height="40" viewBox="0 0 110 40"><line x1="6" y1="20" x2="86" y2="20" stroke="#0A0A0A" stroke-width="7"/><path d="M82 6 L106 20 L82 34 Z" fill="#0A0A0A"/></svg>
+      </div>
+      <div class="box" style="flex:1; min-width:0; padding:34px 30px; background:var(--sky);"><p class="g" style="font-size:28px; color:var(--muted);">기사님</p><p style="font-size:46px; font-weight:800; margin-top:8px;">남은 운임</p></div>
+    </div>
+    <p class="src" style="margin-top:34px;">부산북항 컨테이너 기사 사례 · 중간 운송사가 두 곳 끼는 '4단계 배차'가 2023년 모든 차종에서 늘었다(한국교통연구원) · 한국일보 2025.02.12</p>
+    <p class="dk">단계마다 수수료가 빠지고, 중간 업체가 사라지면 운임도 함께 사라집니다. 기사님은 마지막에 남은 것만 받습니다.</p>
+  </div>
+</section>
+
+<section class="slide" id="idea" style="background:var(--blue);">
+  <span class="tag">그래서 만들었어요</span>
+  <div class="body">
+    <h1 class="g" style="font-size:140px; line-height:1.1;">부산항<br>운임 에스크로</h1>
+    <p style="font-size:54px; font-weight:700; margin-top:44px;">운임은 금고에, 정산은 도착 QR로</p>
+  </div>
+  <svg style="position:absolute; right:130px; bottom:230px;" width="560" height="368" viewBox="0 0 140 92" fill="none" aria-hidden="true">
+    <g stroke="#0A0A0A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="4" y="12" width="86" height="56" rx="4" fill="#8ED1FF"/><path d="M90 68V30h24l20 20v18z" fill="#fff"/><path d="M97 36h14l13 13H97z" fill="#D9F0FF"/>
+      <line x1="4" y1="68" x2="134" y2="68"/><circle cx="28" cy="72" r="11" fill="#fff"/><circle cx="112" cy="72" r="11" fill="#fff"/>
+    </g>
+    <g stroke="#0A0A0A" stroke-width="2" stroke-linecap="round"><line x1="18" y1="22" x2="18" y2="58"/><line x1="30" y1="22" x2="30" y2="58"/><line x1="42" y1="22" x2="42" y2="58"/><line x1="54" y1="22" x2="54" y2="58"/><line x1="66" y1="22" x2="66" y2="58"/><line x1="78" y1="22" x2="78" y2="58"/></g>
+    <circle cx="28" cy="72" r="3.5" fill="#0A0A0A"/><circle cx="112" cy="72" r="3.5" fill="#0A0A0A"/>
+  </svg>
+</section>
+
+<section class="slide" id="how">
+  <span class="tag" style="background:var(--sky);">이렇게 써요</span>
+  <h2 class="title">세 번이면 끝</h2>
+  <div class="body">
+    <div style="display:flex; gap:40px;">
+      <div class="box" style="flex:1; padding:44px;">
+        <p class="g" style="font-size:34px; color:var(--blue);">원청</p>
+        <p class="g" style="font-size:58px; margin-top:16px; line-height:1.2;">운임을<br>금고에 넣기</p>
+      </div>
+      <div class="box" style="flex:1; padding:44px;">
+        <p class="g" style="font-size:34px; color:var(--blue);">중간업체</p>
+        <p class="g" style="font-size:58px; margin-top:16px; line-height:1.2;">기사님<br>배정하기</p>
+      </div>
+      <div class="box" style="flex:1; padding:44px; background:var(--blue);">
+        <p class="g" style="font-size:34px;">기사님</p>
+        <p class="g" style="font-size:58px; margin-top:16px; line-height:1.2;">도착해서<br>QR 찍기</p>
+      </div>
+    </div>
+    <p class="dk">QR을 찍는 순간 금고가 열리고, 운임이 기사님 지갑으로 바로 들어갑니다.</p>
+  </div>
+</section>
+
+<section class="slide" id="flow">
+  <span class="tag" style="background:var(--sky);">예: 운임 500 · 중간 3곳 합계 10%</span>
+  <h2 class="title">한 번에, 각자에게 바로</h2>
+  <svg style="position:absolute; left:0; top:0;" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0A0A0A"/></marker></defs>
+    <line x1="470" y1="610" x2="580" y2="610" stroke="#0A0A0A" stroke-width="8" marker-end="url(#ah)"/>
+    <line x1="1000" y1="560" x2="1250" y2="390" stroke="#0A0A0A" stroke-width="7" marker-end="url(#ah)"/>
+    <line x1="1000" y1="590" x2="1250" y2="530" stroke="#0A0A0A" stroke-width="7" marker-end="url(#ah)"/>
+    <line x1="1000" y1="620" x2="1250" y2="670" stroke="#0A0A0A" stroke-width="7" marker-end="url(#ah)"/>
+    <line x1="1000" y1="660" x2="1250" y2="840" stroke="#0A0A0A" stroke-width="8" marker-end="url(#ah)"/>
+  </svg>
+  <div class="box" style="position:absolute; left:128px; top:520px; width:330px; padding:30px;"><p class="g" style="font-size:28px; color:var(--muted);">원청</p><p class="g" style="font-size:64px; margin-top:6px;">500</p></div>
+  <div class="box" style="position:absolute; left:600px; top:480px; width:390px; padding:32px; background:var(--skyl);"><p class="g" style="font-size:28px; color:var(--muted);">금고</p><p class="g" style="font-size:64px; margin-top:6px;">500</p><p style="font-size:26px; font-weight:700; margin-top:8px;">QR 찍기 전엔 잠김</p></div>
+  <div class="box" style="position:absolute; left:1270px; top:330px; width:520px; padding:16px 28px; display:flex; align-items:baseline; justify-content:space-between;"><p style="font-size:30px; font-weight:800;">배차 중간업체 <span style="color:var(--muted); font-size:26px;">5%</span></p><p class="g" style="font-size:44px;">25</p></div>
+  <div class="box" style="position:absolute; left:1270px; top:470px; width:520px; padding:16px 28px; display:flex; align-items:baseline; justify-content:space-between;"><p style="font-size:30px; font-weight:800;">번호판(지입) <span style="color:var(--muted); font-size:26px;">3%</span></p><p class="g" style="font-size:44px;">15</p></div>
+  <div class="box" style="position:absolute; left:1270px; top:610px; width:520px; padding:16px 28px; display:flex; align-items:baseline; justify-content:space-between;"><p style="font-size:30px; font-weight:800;">일감 소개 <span style="color:var(--muted); font-size:26px;">2%</span></p><p class="g" style="font-size:44px;">10</p></div>
+  <div class="box" style="position:absolute; left:1270px; top:770px; width:520px; padding:22px 28px; background:var(--blue); display:flex; align-items:baseline; justify-content:space-between;"><p class="g" style="font-size:36px;">기사님</p><p class="g" style="font-size:64px;">450</p></div>
+  <p class="dk" style="position:absolute; left:128px; bottom:110px; width:1050px;">한 번의 거래로 네 곳에 동시에 들어갑니다. 누가 얼마를 받는지는 배정할 때 이미 정해져 모두에게 보입니다.</p>
+</section>
+
+<section class="slide" id="safe">
+  <span class="tag" style="background:var(--sky);">안심 포인트</span>
+  <h2 class="title">중간에서 몰래 못 뗍니다</h2>
+  <div class="body">
+    <div style="display:flex; flex-direction:column; gap:26px;">
+      <div class="box" style="padding:30px 44px; display:flex; align-items:center; gap:32px;"><p class="g" style="font-size:54px; width:70px; color:var(--blue);">1</p><p style="font-size:44px; font-weight:800;">중간이 몇 곳이든, 누가 얼마 받는지 배정 때 공개</p></div>
+      <div class="box" style="padding:30px 44px; display:flex; align-items:center; gap:32px;"><p class="g" style="font-size:54px; width:70px; color:var(--blue);">2</p><p style="font-size:44px; font-weight:800;">수수료는 모두 합쳐 최대 10%</p></div>
+      <div class="box" style="padding:30px 44px; display:flex; align-items:center; gap:32px;"><p class="g" style="font-size:54px; width:70px; color:var(--blue);">3</p><p style="font-size:44px; font-weight:800;">나중에 더 떼거나 금고를 여는 건 불가능</p></div>
+    </div>
+    <p class="dk">신고를 기다리지 않습니다. 규칙을 어기는 거래는 블록체인 위 프로그램이 처음부터 실행하지 않고, 기록은 누구나 볼 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="slide" id="app" style="padding-bottom:200px;">
+  <div style="position:absolute; left:128px; top:110px; width:540px;">
+    <span class="tag" style="background:var(--sky);">실제 화면</span>
+    <h2 class="title" style="font-size:76px;">휴대폰 하나면 돼요</h2>
+    <div style="margin-top:52px; display:flex; flex-direction:column; gap:26px; font-size:36px; font-weight:700;">
+      <p><span class="g" style="color:var(--blue);">원청</span>  돈이 지금 어디 있는지</p>
+      <p><span class="g" style="color:var(--blue);">중간업체</span>  기사님 고르기</p>
+      <p><span class="g" style="color:var(--blue);">기사님</span>  QR로 바로 받기</p>
+    </div>
+  </div>
+  <div style="position:absolute; right:128px; top:100px; display:flex; gap:40px;">
+    <img src="../shots/client-progress.png" style="width:333px; height:720px; object-fit:cover; object-position:top; border:5px solid #0A0A0A; border-radius:36px; box-shadow:10px 10px 0 #0A0A0A;" alt="원청 진행상황 화면">
+    <img src="../shots/broker-assign-multi.png" style="width:333px; height:720px; object-fit:cover; object-position:top; border:5px solid #0A0A0A; border-radius:36px; box-shadow:10px 10px 0 #0A0A0A;" alt="중간업체 배차 화면">
+    <img src="../shots/driver-receipt.png" style="width:333px; height:720px; object-fit:cover; object-position:top; border:5px solid #0A0A0A; border-radius:36px; box-shadow:10px 10px 0 #0A0A0A;" alt="기사 정산 영수증 화면">
+  </div>
+</section>
+
+<section class="slide" id="end" style="background:var(--blue);">
+  <div class="body">
+    <h1 class="g" style="font-size:118px; line-height:1.2;">운임은 금고에,<br>정산은 도착 QR로</h1>
+    <p style="font-size:54px; font-weight:700; margin-top:44px;">일한 만큼, 도착하면 바로.</p>
+  </div>
+</section>
+
+<section class="slide" id="appx-flow" data-deck-only>
+  <span class="tag" style="background:var(--sky);">부록</span>
+  <h2 class="title" style="font-size:72px;">실제 사용 흐름</h2>
+  <div class="body">
+    <div style="display:flex; gap:28px; justify-content:space-between;">
+      <div style="text-align:center;"><img src="../shots/start.png" style="width:300px; height:560px; object-fit:cover; object-position:top; border:5px solid #0A0A0A; border-radius:30px;" alt="시작 화면"><p class="g" style="font-size:30px; margin-top:16px;">1. 역할 선택</p></div>
+      <div style="text-align:center;"><img src="../shots/client-dash.png" style="width:300px; height:560px; object-fit:cover; object-position:top; border:5px solid #0A0A0A; border-radius:30px;" alt="원청 대시보드"><p class="g" style="font-size:30px; margin-top:16px;">2. 원청 일감 등록</p></div>
+      <div style="text-align:center;"><img src="../shots/client-qr.png" style="width:300px; height:560px; object-fit:cover; object-position:top; border:5px solid #0A0A0A; border-radius:30px;" alt="도착 QR"><p class="g" style="font-size:30px; margin-top:16px;">3. 도착 QR 발급</p></div>
+      <div style="text-align:center;"><img src="../shots/broker-assign-multi.png" style="width:300px; height:560px; object-fit:cover; object-position:top; border:5px solid #0A0A0A; border-radius:30px;" alt="배차"><p class="g" style="font-size:30px; margin-top:16px;">4. 중간업체 배차</p></div>
+      <div style="text-align:center;"><img src="../shots/driver-settle.png" style="width:300px; height:560px; object-fit:cover; object-position:top; border:5px solid #0A0A0A; border-radius:30px;" alt="정산"><p class="g" style="font-size:30px; margin-top:16px;">5. 기사 QR 정산</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="appx-tech" data-deck-only>
+  <span class="tag" style="background:var(--sky);">부록</span>
+  <h2 class="title" style="font-size:72px;">어떻게 만들었나</h2>
+  <div class="body">
+    <div style="display:flex; gap:40px;">
+      <div class="box" style="flex:1.2; padding:40px 44px; display:flex; flex-direction:column; gap:22px; font-size:32px; font-weight:700;">
+        <p><span class="g" style="color:var(--blue);">블록체인</span>  Solana Devnet · Anchor(Rust) 프로그램</p>
+        <p><span class="g" style="color:var(--blue);">금고</span>  일감마다 프로그램만 열 수 있는 토큰 계좌</p>
+        <p><span class="g" style="color:var(--blue);">회원</span>  지갑 = 계정, 역할은 블록체인에 기록</p>
+        <p><span class="g" style="color:var(--blue);">앱</span>  Next.js 모바일 웹, 서버 없음</p>
+        <p><span class="g" style="color:var(--blue);">QR</span>  1회용 비밀값, 블록체인엔 해시만 저장</p>
+        <p><span class="g" style="color:var(--blue);">상한 10%</span>  중간 단계 모두 합친 값 (통상 주선 수수료 수준)</p>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; gap:28px;">
+        <div class="box" style="padding:36px 40px; background:var(--blue);"><p class="g" style="font-size:64px; line-height:1;">7 / 7</p><p style="font-size:30px; font-weight:700; margin-top:12px;">규칙 테스트 통과 (부정 시도 차단 포함)</p></div>
+        <div class="box" style="padding:36px 40px; background:var(--skyl);"><p class="g" style="font-size:40px;">Devnet 실거래 검증</p><p style="font-size:28px; font-weight:700; margin-top:12px;">가입 → 예치 → 배차 → QR 정산 → 취소·환불</p><p class="src" style="margin-top:10px; font-size:22px;">프로그램 E2zKwWrPL8ZpYNozrg43ApK3Ev1GkhaqC7oNj4J6rwAo</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="appx-src" data-deck-only>
+  <span class="tag" style="background:var(--sky);">출처</span>
+  <h2 class="title" style="font-size:72px;">인용한 기사</h2>
+  <div class="body" style="gap:24px; font-size:28px; font-weight:600;">
+    <p>참여와혁신, 2026.09.07 · 부산·전북서 컨테이너 안전운임 위반···"엄중 처벌해야"<br><span class="src">https://www.laborplus.co.kr/news/articleView.html?idxno=41435</span></p>
+    <p>로이슈, 2026.09.07 · 화물연대본부, 악질업체 엄정처분 촉구 전북도청 및 부산시청 규탄<br><span class="src">https://www.lawissue.co.kr/view.php?ud=2026090713463471409a8c8bf58f_12</span></p>
+    <p>한국일보, 2025.02.12 · '주 7일' 쪽잠 자며 일해도 생활고 겪고, 4단계 배차 착취까지 부활<br><span class="src">https://v.daum.net/v/20250212060011172</span></p>
+    <p>통상 주선 수수료 약 10%: 한국경제 2003.05.14 · 한겨레 2012.06.25 보도<br><span class="src">https://www.hankyung.com/article/2003051430031 · https://v.daum.net/v/M0NbLkt8XD</span></p>
+    <p class="src">부산 업체 30여 곳 위반, 신고 1,200건/처분 0건은 화물연대 측 주장을 인용한 보도입니다.</p>
+  </div>
+</section>
+
+<p id="cap"></p>
+</div>
+<script>
+  // 렌더 스크립트가 호출: show(슬라이드 id, 자막)
+  window.show = (id, cap) => {
+    document.querySelectorAll('.slide').forEach((s) => s.classList.toggle('on', s.id === id));
+    document.getElementById('cap').textContent = cap || '';
+  };
+  window.setDeck = (on) => document.body.classList.toggle('deck', on);
+  window.printMode = () => { document.body.classList.add('deck', 'print'); document.getElementById('cap').textContent = ''; };
+  window.slideIds = (deck) => [...document.querySelectorAll('.slide')].filter((s) => deck || !s.hasAttribute('data-deck-only')).map((s) => s.id);
+  window.show('news', '');
+</script>
+</body>
+</html>
